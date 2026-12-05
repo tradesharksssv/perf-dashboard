@@ -299,6 +299,53 @@ footer{font-size:12px;color:#888780;margin-top:2rem;padding-top:1rem;border-top:
   </div>
 </div>
 
+
+<p class="sec">Current holdings (live snapshot)</p>
+<p class="hint">Unrealised performance of your open positions from kite.holdings(). This section is a point-in-time snapshot and is not affected by the date filter.</p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-label">Holdings</div><div class="kpi-value neutral">8</div><div class="kpi-sub">1 in profit · 7 in loss</div></div>
+  <div class="kpi"><div class="kpi-label">Invested</div><div class="kpi-value neutral">₹486,437.14</div></div>
+  <div class="kpi"><div class="kpi-label">Current value</div><div class="kpi-value neutral">₹383,577.07</div></div>
+  <div class="kpi"><div class="kpi-label">Unrealised P&amp;L</div><div class="kpi-value bad">-₹102,860.07</div><div class="kpi-sub">-21.15% on invested</div></div>
+  <div class="kpi"><div class="kpi-label">Day P&amp;L</div><div class="kpi-value good">+₹101.64</div><div class="kpi-sub">+0.03% today</div></div>
+  <div class="kpi"><div class="kpi-label">Best holding</div><div class="kpi-value good">CHOLAFIN</div><div class="kpi-sub">+0.41%</div></div>
+  <div class="kpi"><div class="kpi-label">Worst holding</div><div class="kpi-value bad">MUTHOOTFIN</div><div class="kpi-sub">-34.66%</div></div>
+  <div class="kpi"><div class="kpi-label">Largest position</div><div class="kpi-value neutral">CHOLAFIN</div><div class="kpi-sub">19.6% of portfolio</div></div>
+</div>
+<div class="chart-grid">
+  <div class="chart-card" style="grid-column:1/-1">
+    <div class="chart-title">Return by holding (%)</div>
+    <div style="position:relative;height:240px"><canvas id="holdPnlChart"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Portfolio allocation (by current value)</div>
+    <div style="position:relative;height:260px"><canvas id="holdAllocChart"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Today's P&amp;L by holding</div>
+    <div style="position:relative;height:260px"><canvas id="holdDayChart"></canvas></div>
+  </div>
+  <div class="chart-card" style="grid-column:1/-1">
+    <div class="chart-title">Holdings detail</div>
+    <table id="holdingsTable">
+      <thead><tr>
+        <th class="sortable" data-sort="label">Symbol</th>
+        <th class="sortable" data-sort="qty">Qty</th>
+        <th class="sortable" data-sort="avg_price">Avg price</th>
+        <th class="sortable" data-sort="last_price">LTP</th>
+        <th class="sortable" data-sort="invested">Invested</th>
+        <th class="sortable" data-sort="current_value">Value</th>
+        <th class="sortable" data-sort="pnl">P&amp;L</th>
+        <th class="sortable" data-sort="pnl_pct">P&amp;L %</th>
+        <th class="sortable" data-sort="day_pnl">Day P&amp;L</th>
+        <th class="sortable" data-sort="day_pct">Day %</th>
+        <th class="sortable" data-sort="weight_pct">Weight</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
 <footer>
   All metrics are computed from pnl_perc / pnl_amount. Use the date filter above to see performance over a
   specific time window — every KPI, chart and table recomputes for the selected range.
@@ -832,6 +879,75 @@ if (HAS_REAL_DATES) {
     });
   }
 }
+
+
+(function () {
+  const H = [{"label": "BHARATFORG", "exchange": "BSE", "qty": 13.0, "avg_price": 2114.6, "last_price": 1808.8, "invested": 27489.8, "current_value": 23514.4, "pnl": -3975.4, "pnl_pct": -14.46, "day_pnl": -340.6, "day_pct": -1.43, "weight_pct": 6.13}, {"label": "CHOLAFIN", "exchange": "BSE", "qty": 43.0, "avg_price": 1740.6, "last_price": 1747.75, "invested": 74845.8, "current_value": 75153.25, "pnl": 307.45, "pnl_pct": 0.41, "day_pnl": -881.5, "day_pct": -1.16, "weight_pct": 19.59}, {"label": "IDEA", "exchange": "NSE", "qty": 2443.0, "avg_price": 14.96, "last_price": 11.94, "invested": 36547.28, "current_value": 29169.42, "pnl": -7377.86, "pnl_pct": -20.19, "day_pnl": 97.72, "day_pct": 0.34, "weight_pct": 7.6}, {"label": "LTM", "exchange": "BSE", "qty": 16.0, "avg_price": 5206.5, "last_price": 4275.0, "invested": 83304.0, "current_value": 68400.0, "pnl": -14904.0, "pnl_pct": -17.89, "day_pnl": 1152.0, "day_pct": 1.71, "weight_pct": 17.83}, {"label": "MANAPPURAM", "exchange": "NSE", "qty": 156.0, "avg_price": 347.56, "last_price": 266.85, "invested": 54219.2, "current_value": 41628.6, "pnl": -12590.6, "pnl_pct": -23.22, "day_pnl": 288.6, "day_pct": 0.7, "weight_pct": 10.85}, {"label": "MUTHOOTFIN", "exchange": "BSE", "qty": 29.0, "avg_price": 3816.76, "last_price": 2494.0, "invested": 110685.9, "current_value": 72326.0, "pnl": -38359.9, "pnl_pct": -34.66, "day_pnl": -835.2, "day_pct": -1.14, "weight_pct": 18.86}, {"label": "NMDC", "exchange": "BSE", "qty": 477.0, "avg_price": 90.07, "last_price": 67.2, "invested": 42963.39, "current_value": 32054.4, "pnl": -10908.99, "pnl_pct": -25.39, "day_pnl": -271.89, "day_pct": -0.84, "weight_pct": 8.36}, {"label": "ZEEL", "exchange": "NSE", "qty": 599.0, "avg_price": 94.13, "last_price": 69.0, "invested": 56381.77, "current_value": 41331.0, "pnl": -15050.77, "pnl_pct": -26.69, "day_pnl": 892.51, "day_pct": 2.21, "weight_pct": 10.78}];
+  if (!H || !H.length) return;
+  const PALETTE = ['#185FA5','#3B6D11','#A32D2D','#BA7517','#6B4FA0','#0F7B7B','#C2547A','#7A7A2E','#4A6FA5','#8C5A3C','#2E8B57','#B8860B'];
+  const money = v => (v < 0 ? '-' : '') + '\u20B9' + Math.abs(v).toLocaleString('en-IN', {maximumFractionDigits: 2});
+  const pct = v => (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
+  const byPnl = H.slice().sort((a, b) => b.pnl - a.pnl);
+
+  new Chart(document.getElementById('holdPnlChart'), {
+    type: 'bar',
+    data: { labels: byPnl.map(r => r.label), datasets: [{ data: byPnl.map(r => r.pnl_pct),
+      backgroundColor: byPnl.map(r => r.pnl >= 0 ? GOOD : BAD), borderRadius: 3 }] },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { ...TOOLTIP_STYLE, callbacks: {
+        label: ctx => ' Return: ' + pct(ctx.parsed.y),
+        afterLabel: ctx => ' P&L: ' + money(byPnl[ctx.dataIndex].pnl) } } },
+      scales: { x: { ticks: TICKS, grid: { display: false } }, y: { grid: GRID, ticks: { callback: v => v + '%' } } } }
+  });
+
+  new Chart(document.getElementById('holdAllocChart'), {
+    type: 'doughnut',
+    data: { labels: H.map(r => r.label), datasets: [{ data: H.map(r => r.current_value),
+      backgroundColor: H.map((_, i) => PALETTE[i % PALETTE.length]), borderWidth: 0, hoverOffset: 6 }] },
+    options: { responsive: true, maintainAspectRatio: false, cutout: '58%',
+      plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 11 } } },
+        tooltip: { ...TOOLTIP_STYLE, callbacks: { label: ctx =>
+          ' ' + ctx.label + ': ' + money(ctx.parsed) + ' (' + H[ctx.dataIndex].weight_pct.toFixed(1) + '%)' } } } }
+  });
+
+  const byDay = H.slice().sort((a, b) => b.day_pnl - a.day_pnl);
+  new Chart(document.getElementById('holdDayChart'), {
+    type: 'bar',
+    data: { labels: byDay.map(r => r.label), datasets: [{ data: byDay.map(r => r.day_pnl),
+      backgroundColor: byDay.map(r => r.day_pnl >= 0 ? GOOD : BAD), borderRadius: 3 }] },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { ...TOOLTIP_STYLE, callbacks: {
+        label: ctx => ' Day P&L: ' + money(ctx.parsed.y),
+        afterLabel: ctx => ' Day change: ' + pct(byDay[ctx.dataIndex].day_pct) } } },
+      scales: { x: { ticks: TICKS, grid: { display: false } }, y: { grid: GRID } } }
+  });
+
+  const st = { key: null, dir: 1 };
+  function renderHold() {
+    const data = H.slice();
+    if (st.key) data.sort((a, b) => {
+      const av = a[st.key], bv = b[st.key];
+      return (typeof av === 'string' ? av.localeCompare(bv) : av - bv) * st.dir;
+    });
+    document.querySelector('#holdingsTable tbody').innerHTML = data.map(r => {
+      const c = r.pnl >= 0 ? 'good' : 'bad', d = r.day_pnl >= 0 ? 'good' : 'bad';
+      return '<tr><td>' + r.label + '</td><td>' + r.qty + '</td><td>' + r.avg_price.toFixed(2) + '</td><td>' +
+        r.last_price.toFixed(2) + '</td><td>' + money(r.invested) + '</td><td>' + money(r.current_value) + '</td>' +
+        '<td class="' + c + '">' + money(r.pnl) + '</td><td class="' + c + '">' + pct(r.pnl_pct) + '</td>' +
+        '<td class="' + d + '">' + money(r.day_pnl) + '</td><td class="' + d + '">' + pct(r.day_pct) + '</td>' +
+        '<td>' + r.weight_pct.toFixed(1) + '%</td></tr>';
+    }).join('');
+  }
+  document.querySelectorAll('#holdingsTable th.sortable').forEach(th => th.addEventListener('click', () => {
+    const k = th.dataset.sort;
+    st.dir = st.key === k ? -st.dir : 1; st.key = k;
+    document.querySelectorAll('#holdingsTable th.sortable').forEach(t => t.classList.remove('sort-asc', 'sort-desc'));
+    th.classList.add(st.dir === 1 ? 'sort-asc' : 'sort-desc');
+    renderHold();
+  }));
+  renderHold();
+})();
+
 </script>
 </body>
 </html>
